@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pipilika Search, a Bangladeshi search engine made for Bangla speakers, It helps you find information in Bangla, It is still growing and improving.">
+    <meta name="keywords" content="pipilikasearch , pipilika search , pipilika search engine, pipilika">
+<meta name="author" content="Obaiya Islam Rojel, Designer and Developer">
 
-  <title>Pipilika Search</title>
+    <meta name="robots" content="index, follow">
+  <title>Pipilika Search v2</title>
+  <script src="https://cdn.jsdelivr.net/npm/avro-phonetic@1.0.0/dist/avro-phonetic.min.js"></script>
   <style>
-
+    
     * {
       box-sizing: border-box;
     }
@@ -15,233 +20,212 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
+      height: 100%;
     }
 
-    /* =========================
-       BODY
-    ========================= */
-
+    /* BODY */
     body {
       min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      justify-content: flex-start; 
       align-items: center;
       padding: 20px;
-      font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
-      background:
-        linear-gradient(
-          rgba(0, 0, 0, 0.30),
-          rgba(0, 0, 0, 0.50)
-        ),
-        url("flowers.jpg")  /* a normal flower photo*/
-        center center / cover no-repeat fixed;
+      background-color: #f6c8cc; 
+      background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.50)),
+        url("images/flowers.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
     }
 
-
-    /* =========================
-       MAIN CONTAINER
-    ========================= */
-
+    /* MAIN CONTAINER */
     .search-container {
       width: 100%;
       max-width: 850px;
       text-align: center;
+      margin-top: 100px; 
     }
 
-    /* =========================
-       LOGO
-    ========================= */
-
+    /* LOGO & TAGLINE */
     .logo {
+      color: #2196F3;
       margin: 0 0 10px;
-      font-size:
-        clamp(38px, 8vw, 64px);
-      font-weight: 700;
-      letter-spacing: -1px;
-      text-shadow:
-        0 3px 15px rgba(0, 0, 0, 0.35);
+	  font-family: times;
+      font-size: clamp(40px, 9vw, 68px);
+      font-weight: 800;
+      letter-spacing: 0;
+      text-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
     }
-
 
     .tagline {
       margin: 0 0 32px;
-      font-size:
-        clamp(14px, 3vw, 18px);
+      font-size: clamp(14px, 3vw, 18px);
       line-height: 1.5;
       opacity: 0.92;
     }
 
-
-    /* =========================
-       SEARCH FORM
-    ========================= */
-
+    /* SEARCH FORM */
     .search-form {
-      width: 100%;
+      width: 85%;
+      max-width: 600px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px;
-      background:
-        rgba(255, 255, 255, 0.96);
-      border-radius: 50px;
-      box-shadow:
-        0 12px 40px
-        rgba(0, 0, 0, 0.30);
-
+      padding: 4px 4px 4px 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 60px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.30);
     }
 
-
-    /* =========================
-       SEARCH INPUT
-    ========================= */
+    /* SEARCH INPUT */
     .search-input {
       flex: 1;
       min-width: 0;
-      height: 52px;
-      padding: 0 20px;
+      height: 45px;
       border: none;
       outline: none;
       background: transparent;
       color: #222222;
-      font-size: 17px;
-
+      font-size: 18px;
     }
 
     .search-input::placeholder {
       color: #777777;
     }
 
-    /* =========================
-       SEARCH BUTTON
-    ========================= */
-
+    /* SEARCH BUTTON / ICON */
     .search-button {
       flex-shrink: 0;
-      height: 52px;
-      padding: 0 26px;
+      height: 45px;
+      padding: 0 18px;
       border: none;
       border-radius: 40px;
       background: #ff4081;
       color: #ffffff;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 600;
       cursor: pointer;
-      transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
-
 
     .search-button:hover {
       background: #e91e63;
-      transform:
-        translateY(-1px);
+      transform: translateY(-1px);
     }
-
 
     .search-button:active {
-      transform:
-        scale(0.97);
+      transform: scale(0.97);
     }
 
+    /* SVG Search Icon Styling */
+    .search-button svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      stroke: currentColor; 
+      stroke-width: 1.5px; 
+    }
 
-    /* =========================
-       FOOTER
-    ========================= */
-
-    .footer {
-      margin-top: 25px;
+    /* FOOTER */
+    footer {
+      width: 100%;
+      max-width: 850px;
+      text-align: center;
+      color: #fff;
       font-size: 13px;
-      opacity: 0.75;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: auto;
     }
 
+    footer p {
+      margin: 4px 0;
+    }
 
-    /* =========================
-      MOBILE RESPONSIV 
-    ========================= */
-
+    /* RESPONSIVE MOBILE */
     @media (max-width: 600px) {
       body {
         padding: 15px;
-        background-attachment:
-          scroll;
+        background-attachment: scroll;
+        background-image: 
+        url("images/Bangladesh.jpg");
       }
 
+      .search-container {
+        margin-top: 40px; 
+      }
 
       .logo {
         font-size: 38px;
       }
-
 
       .tagline {
         margin-bottom: 23px;
         font-size: 14px;
       }
 
-
       .search-form {
-        flex-direction: column;
-        gap: 8px;
-        padding: 8px;
-        border-radius: 18px;
+        width: 100%;
+        padding: 4px 4px 4px 16px;
+        border-radius: 40px;
       }
 
-
       .search-input {
-        width: 100%;
-        height: 50px;
-        padding:
-          0 14px;
-        font-size: 16px;
+        height: 38px;
+        font-size: 14px;
       }
 
       .search-button {
-        width: 100%;
-        height: 50px;
-        border-radius: 12px;
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 30px;
+      }
+        footer {
+            font-size: 12px;
+            padding: 10px;
+           margin-top: 0 auto;
+        }
+
+      @media (max-width: 380px) {
+        .search-button span {
+          display: none;
+        }
+        .search-button {
+          padding: 0 14px;
+          border-radius: 50%;
+          width: 38px;
+          height: 38px;
+        }
+      }
+
+      footer {
+        font-size: 12px;
+        padding: 10px;
       }
     }
-
-    /* =========================
-       SMALL PHONES
-    ========================= */
-    @media (max-width: 360px) {
-      .logo {
-        font-size: 32px;
-      }
-      
-      .search-input {
-        font-size: 15px;
-      }
-    }
-
   </style>
 </head>
-
 <body>
-  <main class="search-container">
 
-    <h1 class="logo">
-      Pipilika Search  <!--I don't have a logo right now, so I'll just use the name -->
-    </h1>
+  <main class="search-container">
+    <!-- LOGO -->
+    <h1 class="logo">Pipilika Search</h1>
 
     <!-- TAGLINE -->
-
-    <p class="tagline">
-      Search the web quickly and easily
-    </p>
+    <p class="tagline">Search the web quickly and easily</p>
 
     <!-- SEARCH FORM -->
-    <form
-      id="searchForm"
-      class="search-form"
-    >
+    <form id="searchForm" class="search-form">
       <input
         id="searchInput"
         class="search-input"
@@ -249,69 +233,46 @@
         name="q"
         placeholder="Search the web..."
         autocomplete="off"
+        spellcheck="true"
         aria-label="Search"
         required
       >
-
-      <button
-        type="submit"
-        class="search-button"
-      >
-        Search
+      <button type="submit" class="search-button">
+        <!-- Search SVG Icon -->
+        <svg viewBox="0 0 24 24">
+          <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+        </svg>
+        <span>Search</span>
       </button>
     </form>
-
-    <!-- FOOTER -->
-    <div class="footer">
-      Pipilika Search
-    </div>
   </main>
-<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.mjs"></script><!-- ১. ইঞ্জিন (jQuery) -->
-<script src="https://jquery.com"></script>
-<script src="https://jsdelivr.net"></script>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Pipilika Search is a Bangladeshi search engine</p>
+    <p><small>[Designed & Developed by Obaiya Islam Rojel]</small></p>
+  </footer>
 
   <script>
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
 
-    /* =========================
-       SEARCH NAVIGATION
-    ========================= */
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-    const searchForm =
-      document.getElementById(
-        "searchForm"
-      );
+      const query = searchInput.value.trim();
 
-    const searchInput =
-      document.getElementById(
-        "searchInput"
-      );
-
-    searchForm.addEventListener(
-      "submit",
-      function (event) {
-        event.preventDefault();
-        const query =
-          searchInput.value.trim();
-        if (!query) {
-          searchInput.focus();
-          return;
-        }
-
-        /*
-          The search query will be passed via 
-           the URL to results.html.
-          Example: 
-           results.html?q=AIRCRAFT
-        */
-
-        const encodedQuery =
-          encodeURIComponent(query);
-
-        window.location.href =
-          "results.html?q=" +
-          encodedQuery;
+      if (!query) {
+        searchInput.focus();
+        return;
       }
-    );
+
+      // Encode query and redirect to results page
+      const encodedQuery = encodeURIComponent(query);
+      window.location.href = "results.html?q=" + encodedQuery;
+    });
+
   </script>
- </body>
+
+</body>
 </html>
