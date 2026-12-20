@@ -1,810 +1,1418 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
-  <title>Search Results - Pipilika Search</title>
-
-  <style>
-
-    /* =========================
-       RESET
-    ========================= */
+    
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Search Results </title>
+    
+   <style>
+    
+    /* =====================================
+       GLOBAL
+    ===================================== */
+    
     * {
-      box-sizing: border-box;
+        box-sizing: border-box;
     }
+    
     html {
-      scroll-behavior: smooth;
+        scroll-behavior: smooth;
     }
+    
     body {
-      margin: 0;
-      padding: 0;
-      font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-      background: #f5f6f8;
-      color: #222222;
-      min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f5f5f5;
+        color: #222;
+        min-height: 100vh;
     }
-
-    /* =========================
-       TOP HEADER
-    ========================= */
-
+    
+    /* =====================================
+       HEADER
+    ===================================== */
+    
     .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      width: 100%;
-      background: #ffffff;
-      border-bottom:
-        1px solid #e5e5e5;
-      box-shadow:
-        0 2px 8px
-        rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+        background: #FF91AF;
+        border-bottom: 1px solid #e5e5e5;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
-
-
+    
     .header-inner {
-      width: 100%;
-      max-width: 1100px;
-      margin: auto;
-      padding:
-        12px 20px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
+        max-width: 1100px;
+        margin: auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
     }
-
-    /* =========================
-       LOGO
-    ========================= */
+    
+    /* LOGO */
+    
     .logo {
-      flex-shrink: 0;
-      color: #ff4081;
-      text-decoration: none;
-      font-size: 23px;
-      font-weight: 700;
-      white-space: nowrap;
+        flex-shrink: 0;
+        color: #ff4081;
+        text-decoration: none;
+        font-size: 23px;
+        font-weight: 700;
+        white-space: nowrap;
     }
-
+    
     .logo:hover {
-      color: #e91e63;
+        color: #e91e63;
     }
-
-    /* =========================
-       SEARCH BAR
-    ========================= */
-
+    
+    /* =====================================
+       SEARCH BOX
+    ===================================== */
+    
     .search-form {
-      width: 100%;
-      max-width: 700px;
-      display: flex;
-      align-items: center;
-      padding: 4px;
-      background: #f1f3f4;
-      border:
-        1px solid #dddddd;
-      border-radius: 30px;
+        flex: 1;
+        max-width: 700px;
+        display: flex;
+        align-items: center;
+        padding: 2px;
+        background: #f1f3f4;
+        border: 1px solid #ddd;
+        border-radius: 20px;
     }
-
+    
     .search-input {
-      flex: 1;
-      min-width: 0;
-      height: 42px;
-      padding:
-        0 15px;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #222222;
-      font-size: 16px;
-    }
-
-    .search-button {
-      flex-shrink: 0;
-      height: 42px;
-      padding:
-        0 20px;
-      border: none;
-      border-radius: 25px;
-      background: #ff4081;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-
-    .search-button:hover {
-      background: #e91e63;
-    }
-
-
-    /* =========================
-       MAIN CONTENT
-    ========================= */
-
-    .main-content {
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-      padding:
-        30px 20px 80px;
-    }
-
-
-    /* =========================
-       SEARCH INFO
-    ========================= */
-
-    .search-info {
-      margin-bottom: 25px;
-      color: #666666;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .search-info strong {
-      color: #222222;
-    }
-
-
-    /* =========================
-       RESULT CARD
-    ========================= */
-
-    .result-item {
-      margin-bottom: 15px;
-      padding: 20px;
-      background: #ffffff;
-      border:
-        1px solid #e5e5e5;
-      border-radius: 10px;
-      transition:
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-    }
-
-
-    .result-item:hover {
-      box-shadow:
-        0 6px 20px
-        rgba(0, 0, 0, 0.08);
-      transform:
-        translateY(-1px);
-    }
-
-
-    .result-title {
-      display: block;
-      margin-bottom: 6px;
-      color: #1769aa;
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.4;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-    }
-
-
-    .result-title:hover {
-      text-decoration: underline;
-    }
-
-
-    .result-url {
-      display: block;
-      margin-bottom: 8px;
-      color: #188038;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
-
-    .result-description {
-      margin: 0;
-      color: #555555;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    /* =========================
-       LOADING
-    ========================= */
-
-    .loading {
-      padding:
-        70px 20px;
-      text-align: center;
-      color: #666666;
-    }
-
-
-    .spinner {
-      width: 45px;
-      height: 45px;
-      margin:
-        0 auto 15px;
-      border:
-        4px solid #dddddd;
-      border-top-color:
-        #ff4081;
-      border-radius: 50%;
-      animation:
-        spin 0.8s linear infinite;
-    }
-
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-
-    /* =========================
-       MESSAGE
-    ========================= */
-
-    .message {
-      padding: 40px 20px;
-      background: #ffffff;
-      border:
-        1px solid #e5e5e5;
-      border-radius: 10px;
-      text-align: center;
-      color: #666666;
-      line-height: 1.6;
-    }
-
-
-    /* =========================
-       HOME BUTTON
-    ========================= */
-
-    .home-button {
-      display: inline-block;
-      margin-top: 18px;
-      padding:
-        10px 18px;
-      background: #ff4081;
-      color: #ffffff;
-      border-radius: 25px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-
-    .home-button:hover {
-      background: #e91e63;
-    }
-
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media (max-width: 700px) {
-      .header-inner {
-        padding:
-          10px 12px;
-        gap: 10px;
-      }
-
-
-      .logo {
-        font-size: 19px;
-      }
-
-
-      .search-input {
-        font-size: 15px;
-      }
-
-
-      .search-button {
-        padding:
-          0 14px;
-      }
-
-
-      .main-content {
-        padding:
-          22px 12px 60px;
-      }
-
-
-      .result-item {
-        padding: 17px;
-      }
-
-      .result-title {
-        font-size: 17px;
-
-      }
-
-      .result-description {
+        flex: 1;
+        min-width: 0;
+        height: 30px;
+        padding: 0 12px;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #222;
         font-size: 14px;
-      }
     }
-
-    /* =========================
-       SMALL MOBILE
-    ========================= */
-
-    @media (max-width: 480px) {
-      .header-inner {
+    
+    .search-button {
+        flex-shrink: 0;
+        height: 30px;
+        padding: 0 12px;
+        border: none;
+        border-radius: 18px;
+        background: #ff4081;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    
+    .search-button:hover {
+        background: #e91e63;
+    }
+    
+    .search-button:disabled {
+        opacity: 0.65;
+        cursor: wait;
+    }
+    
+    .search-button svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+        vertical-align: middle;
+    }
+    
+    /* =====================================
+       SEARCH NAVIGATION
+    ===================================== */
+    
+    .search-nav {
+        width: 100%;
+        border-top: 1px solid #f1f1f1;
+        background-color: #E5E4E2;
+    }
+    
+    .nav-inner {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    
+    .nav-inner::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .nav-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 3px 12px;
+        color: #222;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    
+        border-bottom: 3px solid transparent;
+        transition: 0.2s;
+    }
+    
+    .nav-item:hover {
+        color: #ff4081;
+    }
+    
+    .nav-item.active {
+        color: #ff4081;
+        font-weight: 700;
+        border-bottom-color: #ff4081;
+    }
+    
+    .nav-icon {
+        font-size: 17px;
+    }
+    
+    /* =====================================
+       MAIN CONTENT
+    ===================================== */
+    
+    .main-content {
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        padding: 30px 20px 80px;
+    }
+    
+    .search-info {
+        margin-bottom: 20px;
+        color: #666;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    
+    .search-info strong {
+        color: #222;
+    }
+    
+    /* =====================================
+       SEARCH RESULTS
+    ===================================== */
+    
+    .result-item {
+        margin-bottom: 15px;
+        padding: 20px;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        transition: box-shadow 0.2s ease,
+                    transform 0.2s ease;
+    }
+    
+    .result-item:hover {
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        transform: translateY(-1px);
+    }
+    
+    .result-title {
         display: block;
-        padding: 10px;
-      }
-
-
-      .logo {
+        margin-bottom: 6px;
+        color: #1769aa;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.4;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+    
+    .result-title:hover {
+        text-decoration: underline;
+    }
+    
+    .result-url {
         display: block;
         margin-bottom: 8px;
-        text-align: center;
-
-      }
-
-
-      .search-form {
-        width: 100%;
-      }
-
-
-      .search-input {
-        height: 40px;
-        padding:
-          0 10px;
-      }
-
-
-      .search-button {
-        height: 40px;
-        padding:
-          0 13px;
-      }
+        color: #188038;
+        font-size: 13px;
+        overflow-wrap: anywhere;
     }
-
-  </style>
-</head>
-
-<body>
-
-  <!-- =========================
-       HEADER
-  ========================== -->
-
-  <header class="top-header">
-    <div class="header-inner">
-
-      <!-- LOGO -->
-      <a href="index.html"
-        class="logo" >
-        Pipilika Search
-      </a>
-
-      <!-- SEARCH FORM -->
-      <form
-        id="searchForm"
-        class="search-form" 
-        >
-        
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Search the web..."
-          autocomplete="off"
-          required 
-          >
-
-        <button
-          type="submit"
-          class="search-button"
-        >
-          Search
-        </button>
-      </form>
-
-    </div>
-  </header>
-
-  <!-- =========================
-       MAIN
-  ========================== -->
-
-  <main class="main-content">
-
-    <!-- SEARCH INFORMATION -->
-
-    <div
-      id="searchInfo"
-      class="search-info"
-    ></div>
-
-    <!-- RESULTS -->
-
-    <div id="results">
-      <div class="loading">
-        <div class="spinner"></div>
-        <div>
-          Loading results...
-        </div>
-      </div>
-    </div>
-
-  </main>
-<!-- ১. ইঞ্জিন (jQuery) -->
-<script src="https://jquery.com"></script>
-
-<!-- ২. (বাংলা টাইপিং প্লাগইন) -->
-<script src="https://jsdelivr.net"></script>
-
-<!-- add fuse spell checker -->
-<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.mjs"></script>
-  <script>
-    //  দুটি শব্দের মধ্যকার দূরত্ব বা অমিল মাপার অ্যালগরিদম (Levenshtein Distance)
-function getLevenshteinDistance(str1, str2) {
-    const track = Array(str2.length + 1).fill(null).map(() =>
-        Array(str1.length + 1).fill(null));
-    for (let i = 0; i <= str1.length; i += 1) track[0][i] = i;
-    for (let j = 0; j <= str2.length; j += 1) track[j][0] = j;
-    for (let j = 1; j <= str2.length; j += 1) {
-        for (let i = 1; i <= str1.length; i += 1) {
-            const indicator = str1[i - 1] === str2[j - 1] ? 0 : 1;
-            track[j][i] = Math.min(
-                track[j][i - 1] + 1, // deletion
-                track[j - 1][i] + 1, // insertion
-                track[j - 1][i - 1] + indicator // substitution
-            );
-        }
-    }
-    return track[str2.length][str1.length];
-}
-
-//  ভুল বানান সংশোধন ও খোঁজার মূল ফাংশন
-function searchBangla(userInput) {
-    userInput = userInput.trim();
-    if (!userInput) return [];
-
-    // হুবহু মিলে গেলে সরাসরি ফলাফল দেখাবে
-    const exactMatch = banglaKeywords.filter(word => word.includes(userInput));
-    if (exactMatch.length > 0) return exactMatch;
-
-    // ভুল বানানের ক্ষেত্রে সবচেয়ে কাছাকাছি শব্দ খুঁজবে
-    let bestMatches = [];
-    let minDistance = 3; // সর্বোচ্চ ৩টি অক্ষরের ভুল ক্ষমা করা হবে
-
-    banglaKeywords.forEach(word => {
-        const distance = getLevenshteinDistance(userInput, word);
-        if (distance <= minDistance) {
-            bestMatches.push({ word: word, distance: distance });
-        }
-    });
-
-    // কম ভুলের শব্দগুলোকে আগে সাজাবে
-    bestMatches.sort((a, b) => a.distance - b.distance);
-    return bestMatches.map(item => item.word);
-}
-
-// সার্চ বক্সের সাথে ইনপুট যুক্ত করা
-const searchInput = document.getElementById("searchBox"); // আপনার HTML ইনপুট আইডি
-const resultDiv = document.getElementById("results");     // ফলাফল দেখানোর জায়গা
-
-searchInput.addEventListener("input", (e) => {
-    const query = e.target.value;
-    const suggestions = searchInput.value ? searchBangla(query) : [];
     
-    // UI-তে ফলাফল বা "আপনি কি বোঝাতে চেয়েছেন" দেখানো
-    if (suggestions.length > 0) {
-        resultDiv.innerHTML = `আপনি কি খুঁজছেন: <b>${suggestions.join(', ')}</b>`;
-    } else if(query) {
-        resultDiv.innerHTML = "কোনো মিল পাওয়া যায়নি!";
-    } else {
-        resultDiv.innerHTML = "";
+    .result-description {
+        margin: 0;
+        color: #555;
+        font-size: 15px;
+        line-height: 1.6;
     }
-});
-
-
-    /* =========================
+    
+    /* =====================================
+       LOADING
+    ===================================== */
+    
+    .loading {
+        padding: 70px 20px;
+        text-align: center;
+        color: #666;
+    }
+    
+    .spinner {
+        width: 45px;
+        height: 45px;
+        margin: 0 auto 15px;
+        border: 4px solid #ddd;
+        border-top-color: #ff4081;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    
+    /* =====================================
+       MESSAGE & COMING SOON
+    ===================================== */
+    
+    .message {
+        padding: 40px 20px;
+        background: #fff;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        text-align: center;
+        color: #666;
+        line-height: 1.6;
+    }
+    
+    .message h2 {
+        color: #ff4081;
+        font-size: 22px;
+    }
+    
+    .coming-soon-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+    }
+    
+    .home-button {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 10px 18px;
+        background: #ff4081;
+        color: #fff;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    
+    .home-button:hover {
+        background: #e91e63;
+    }
+    
+    /* =====================================
+       PAGINATION
+    ===================================== */
+    
+    .pagination {
+        display: none;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 28px;
+    }
+    
+    .page-button {
+        padding: 10px 18px;
+        border: 1px solid #ddd;
+        border-radius: 22px;
+        background: #fff;
+        color: #333;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .page-button:hover {
+        background: #f1f3f4;
+    }
+    
+    .page-button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+    
+    /* =====================================
+       MOBILE RESPONSIVE
+    ===================================== */
+    
+    @media(max-width:700px) {
+    
+        .header-inner {
+            padding: 10px 12px;
+            gap: 10px;
+        }
+    
+        .logo {
+            font-size: 19px;
+        }
+    
+        .search-input {
+            font-size: 15px;
+        }
+    
+        .search-button svg {
+            width: 16px;
+            height: 16px;
+        }
+    
+        .nav-inner {
+            gap: 23px;
+            padding: 0 12px;
+        }
+    
+        .nav-item {
+            font-size: 13px;
+        }
+    
+        .main-content {
+            padding: 22px 12px 60px;
+        }
+    
+        .result-item {
+            padding: 17px;
+        }
+    
+        .result-title {
+            font-size: 17px;
+        }
+    
+        .result-description {
+            font-size: 14px;
+        }
+    
+    }
+    
+    @media(max-width:480px) {
+    
+        .header-inner {
+            display: block;
+            padding: 10px;
+        }
+    
+        .logo {
+            display: block;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+    
+        .search-form {
+            width: 100%;
+        }
+    
+        .search-input {
+            height: 40px;
+            padding: 0 10px;
+        }
+    
+        .search-button {
+            height: 40px;
+            padding: 0 13px;
+        }
+    
+    }
+    
+   </style>
+  </head>
+    
+  <body>
+    
+    <!-- =====================================
+         HEADER
+    ===================================== -->
+    
+    <header class="top-header">
+    
+        <div class="header-inner">
+    
+            <a href="index.html" class="logo">
+                Pipilika Search
+            </a>
+    
+            <form id="searchForm" class="search-form">
+    
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Search the web..."
+                    aria-label="Search the web"
+                    autocomplete="off"
+                    maxlength="200"
+                    required
+                >
+    
+                <button
+                    type="submit"
+                    id="searchButton"
+                    class="search-button"
+                >
+    
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+    
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+    
+                    </svg>
+    
+                    <span>Search</span>
+    
+                </button>
+    
+            </form>
+    
+        </div>
+    
+        <!-- SEARCH NAVIGATION -->
+    
+        <nav class="search-nav"
+             aria-label="Search categories">
+    
+            <div class="nav-inner">
+    
+                <a href="?type=all"
+                   class="nav-item active"
+                   data-type="all">
+                   All
+                </a>
+    
+                <a href="?type=images"
+                   class="nav-item"
+                   data-type="images">
+                   Images
+                </a>
+                
+                <a href="?type=news"
+                   class="nav-item"
+                   data-type="news">
+                    News
+                </a>
+    
+                <a href="?type=videos"
+                   class="nav-item"
+                   data-type="videos">
+                    videos
+                </a>
+    
+                <a href="https://www.google.com/maps"
+                   class="nav-item"
+                   id="mapsLink"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Maps
+                </a>  
+            </div>    
+        </nav>    
+    </header>    
+    
+    <!-- =====================================
+         MAIN CONTENT
+    ===================================== -->
+    
+    <main class="main-content">  
+        <div id="searchInfo"
+             class="search-info">
+        </div>
+        
+        <!-- SEARCH RESULTS -->
+    
+        <div id="results" aria-live="polite">
+    
+            <div class="loading">
+    
+                <div class="spinner"></div>
+    
+                <div>Loading results...</div>
+    
+            </div>
+    
+        </div>
+    
+    
+        <!-- PAGINATION -->
+    
+        <div
+            id="pagination"
+            class="pagination"
+        >
+    
+            <button
+                id="previousButton"
+                class="page-button"
+                type="button">
+    
+                ← Previous
+    
+            </button>
+    
+            <button
+                id="nextButton"
+                class="page-button"
+                type="button">
+    
+                Next →
+    
+            </button>
+    
+        </div>
+    
+    </main>
+    
+    <script>
+    
+    /* =====================================
        ELEMENTS
-    ========================= */
-
+    ===================================== */
+    
     const searchForm =
-      document.getElementById(
-        "searchForm"
-      );
-
+        document.getElementById("searchForm");
+    
     const searchInput =
-      document.getElementById(
-        "searchInput"
-      );
-
+        document.getElementById("searchInput");
+    
+    const searchButton =
+        document.getElementById("searchButton");
+    
     const searchInfo =
-      document.getElementById(
-        "searchInfo"
-      );
-
+        document.getElementById("searchInfo");
+    
     const resultsDiv =
-      document.getElementById(
-        "results"
-      );
-
-    /* =========================
-       GET QUERY FROM URL
-    ========================= */
-
-    const urlParams =
-      new URLSearchParams(
-        window.location.search
-      );
-
-    const query =
-      urlParams.get("q");
-
-    /* =========================
-       START
-    ========================= */
-
-    if (!query) {
-      showMessage(
-        "No search query was provided."
-      );
-    } else {
-      searchInput.value = query;
-      searchInfo.innerHTML =
-        `Search results for
-        <strong>"${escapeHTML(query)}"</strong>`;
-      startSearch(query);
-
-    }
-
-    /* =========================
-       SEARCH
-    ========================= */
-
-    function startSearch(query) {
-      /* Loading animation */
-
-      resultsDiv.innerHTML = `
-        <div class="loading">
-          <div class="spinner"></div>
-          <div>
-            Searching for
-            <strong>
-              ${escapeHTML(query)}
-            </strong>
-          </div>
-        </div>
-      `;
-
-      /* 
-       এখন API নেই। তাই 1.5 second delay-এর পর
-       Demo results দেখানো হচ্ছে।
-      */
-      setTimeout(
-        function () {
-          showDemoResults(query);
-        },
-        1500
-      );
-    }
-
-    /* =========================
-       DEMO RESULTS
-    ========================= */
-
-    function showDemoResults(query) {
-      const demoResults = [
-
-        {
-          title:
-            `About ${query} - Pipilika Search`,
-
-          url:
-            "https://example.com",
-          description:
-            `This is a demo search result for "${query}". Your real search API will be connected here later.`
-        },
-
-        {
-          title:
-            `Learn more about ${query}`,
-          url:
-            "https://example.com",
-          description:
-            "This is another demonstration result. Once the API is connected, real web results will appear here."
-        },
-
-        {
-          title:
-            `Search information for ${query}`,
-          url:
-            "https://example.com",
-          description:
-            "Pipilika Search is currently running in demo mode. The search engine API can be added later."
+        document.getElementById("results");
+    
+    const aiOverviewCard =
+        document.getElementById("aiOverviewCard");
+    
+    const aiBodyText =
+        document.getElementById("aiBodyText");
+    
+    const pagination =
+        document.getElementById("pagination");
+    
+    const previousButton =
+        document.getElementById("previousButton");
+    
+    const nextButton =
+        document.getElementById("nextButton");
+    
+    const navItems =
+        document.querySelectorAll("[data-type]");
+    
+    const mapsLink =
+        document.getElementById("mapsLink");
+    
+    
+    /* =====================================
+       SEARCH STATE
+    ===================================== */
+    
+    let currentQuery = "";
+    let currentStart = 1;
+    let currentType = "all";
+    
+    let isSearching = false;
+    
+    // Prevent outdated requests from updating the page.
+    let requestVersion = 0;
+    let activeController = null;
+    
+    const categories = {
+        all: "All",
+        news: "News",
+        images: "Images",
+        videos: "Videos"
+    };
+    
+    
+    /* =====================================
+       URL MANAGEMENT
+    ===================================== */
+    
+    function updateURL() {
+    
+        const url = new URL(window.location.href);
+    
+        if (currentQuery) {
+            url.searchParams.set("q", currentQuery);
+        } else {
+            url.searchParams.delete("q");
         }
-
-      ];
-
-      renderResults(
-        demoResults
-      );
-    }
-
-    /* =========================
-       RENDER RESULTS
-    ========================= */
-
-    function renderResults(results) {
-
-      resultsDiv.innerHTML = "";
-
-      results.forEach(
-        function (item) {
-
-          const result =
-            document.createElement(
-              "article"
-            );
-
-          result.className =
-            "result-item";
-
-          /* TITLE */
-
-          const title =
-            document.createElement(
-              "a"
-            );
-
-          title.className =
-            "result-title";
-
-          title.href =
-            item.url;
-
-          title.target =
-            "_blank";
-
-          title.rel =
-            "noopener noreferrer";
-
-          title.textContent =
-            item.title;
-
-          /* URL */
-          const url =
-            document.createElement(
-              "span"
-            );
-
-          url.className =
-            "result-url";
-
-          url.textContent =
-            item.url;
-
-          /* DESCRIPTION */
-          const description =
-            document.createElement(
-              "p"
-            );
-
-          description.className =
-            "result-description";
-
-          description.textContent =
-            item.description;
-
-          /* ADD */
-
-          result.appendChild(
-            title
-          );
-
-          result.appendChild(
-            url
-          );
-
-          result.appendChild(
-            description
-          );
-
-          resultsDiv.appendChild(
-            result
-          );
+    
+        url.searchParams.set("type", currentType);
+    
+        if (currentType === "all") {
+            url.searchParams.set("start", currentStart);
+        } else {
+            url.searchParams.delete("start");
         }
-      );
-    }
-
-    /* =========================
-       NEW SEARCH
-    ========================= */
-
-    searchForm.addEventListener(
-      "submit",
-      function (event) {
-        event.preventDefault();
-
-        const newQuery =
-          searchInput.value.trim();
-
-        if (!newQuery) {
-          searchInput.focus();
-          return;
-        }
-
-        const encodedQuery =
-          encodeURIComponent(
-            newQuery
-          );
-
-
-        /* New search করলে
-          নতুন URL তৈরি হবে। */
-        window.location.href =
-          "results.html?q=" +
-          encodedQuery;
-      }
-    );
-
-
-    /* =========================
-       MESSAGE
-    ========================= */
-
-    function showMessage(message) {
-      resultsDiv.innerHTML = `
-        <div class="message">
-          ${escapeHTML(message)}
-
-          <br>
-          <a
-            href="index.html"
-            class="home-button"
-          >
-            Back to Home
-          </a>
-        </div>
-      `;
-    }
-
-
-    /* =========================
-       HTML ESCAPE
-    ========================= */
-
-    function escapeHTML(value) {
-      return String(value)
-        .replace(
-          /&/g,
-          "&amp;"
-        )
-        .replace(
-          /</g,
-          "&lt;"
-        )
-        .replace(
-          />/g,
-          "&gt;"
-        )
-        .replace(
-          /"/g,
-          "&quot;"
-        )
-        .replace(
-          /'/g,
-          "&#039;"
+    
+        window.history.pushState(
+            {},
+            "",
+            url.pathname + url.search + url.hash
         );
+    
     }
-
-  </script>
- </body>
+    
+    
+    /* =====================================
+       ACTIVE NAVIGATION
+    ===================================== */
+    
+    function updateActiveMenu() {
+    
+        navItems.forEach(function(item) {
+    
+            const active =
+                item.dataset.type === currentType;
+    
+            item.classList.toggle("active", active);
+    
+            if (active) {
+                item.setAttribute(
+                    "aria-current",
+                    "page"
+                );
+            } else {
+                item.removeAttribute("aria-current");
+            }
+    
+        });
+    
+    }
+    
+    
+    /* =====================================
+       CANCEL PREVIOUS SEARCH
+    ===================================== */
+    
+    function cancelSearch() {
+    
+        requestVersion++;
+    
+        if (activeController) {
+            activeController.abort();
+            activeController = null;
+        }
+    
+        isSearching = false;
+        searchButton.disabled = false;
+    
+    }
+    
+    
+    /* =====================================
+       CATEGORY MANAGEMENT
+    ===================================== */
+    
+    function switchCategory(type) {
+    
+        if (!categories[type]) {
+            type = "all";
+        }
+    
+        currentType = type;
+        currentStart = 1;
+    
+        updateURL();
+        renderCurrentCategory();
+    
+    }
+    
+    
+    /* =====================================
+       RENDER CURRENT CATEGORY
+    ===================================== */
+    
+    function renderCurrentCategory(options = {}) {
+    
+        cancelSearch();
+    
+        updateActiveMenu();
+    
+        pagination.style.display = "none";
+    
+        aiOverviewCard.style.display = "none";
+        aiBodyText.textContent = "";
+    
+        if (currentType === "all") {
+    
+            if (currentQuery.trim()) {
+    
+                executeSearch(
+                    currentQuery,
+                    currentStart,
+                    options
+                );
+    
+            } else {
+    
+                showMessage(
+                    "No search query was provided."
+                );
+    
+            }
+    
+            return;
+        }
+    
+        showComingSoon(currentType);
+    
+    }
+    
+    
+    /* =====================================
+       COMING SOON
+    ===================================== */
+    
+    function showComingSoon(type) {
+    
+        const settings = {
+    
+            news: {
+                icon: "📰",
+                title: "News Search",
+                message:
+                    "Our news search feature is coming soon."
+            },
+    
+            images: {
+                icon: "🖼️",
+                title: "Image Search",
+                message:
+                    "Our image search feature is coming soon."
+            },
+    
+            videos: {
+                icon: "🎬",
+                title: "Video Search",
+                message:
+                    "Our video search feature is coming soon."
+            }
+    
+        };
+    
+        const item = settings[type];
+    
+        if (!item) {
+            return;
+        }
+    
+        searchInfo.textContent =
+            item.title;
+    
+        resultsDiv.innerHTML = "";
+    
+        const message =
+            document.createElement("div");
+    
+        message.className = "message";
+    
+        const icon =
+            document.createElement("div");
+    
+        icon.className = "coming-soon-icon";
+        icon.textContent = item.icon;
+    
+        const heading =
+            document.createElement("h2");
+    
+        heading.textContent = item.title;
+    
+        const paragraph =
+            document.createElement("p");
+    
+        paragraph.textContent = item.message;
+    
+        message.append(icon, heading, paragraph);
+    
+        resultsDiv.appendChild(message);
+    
+    }
+    
+    
+    /* =====================================
+       MAIN SEARCH
+    ===================================== */
+    
+    async function executeSearch(
+        userQuery,
+        start = 1,
+        options = {}
+    ) {
+    
+        userQuery = String(userQuery).trim();
+    
+        if (!userQuery || currentType !== "all") {
+            return;
+        }
+    
+        cancelSearch();
+    
+        const thisRequest = requestVersion;
+    
+        const controller = new AbortController();
+        activeController = controller;
+    
+        isSearching = true;
+    
+        currentQuery = userQuery;
+    
+        currentStart = start;
+    
+        searchButton.disabled = true;
+    
+        searchInfo.innerHTML =
+            `Search results for <strong>"${escapeHTML(userQuery)}"</strong>`;
+    
+        resultsDiv.innerHTML = `
+    
+            <div class="loading">
+    
+                <div class="spinner"></div>
+    
+                <div>
+                    Searching for
+                    <strong>
+                        ${escapeHTML(userQuery)}
+                    </strong>...
+                </div>
+    
+            </div>
+        `;
+    
+        pagination.style.display = "none";
+    
+        showAiAnswer(userQuery);
+    
+        try {
+    
+            const apiUrl =
+                "search.php?q=" +
+                encodeURIComponent(userQuery) +
+                "&start=" +
+                encodeURIComponent(start);
+    
+            const response = await fetch(apiUrl, {
+    
+                method: "GET",
+    
+                headers: {
+                    "Accept": "application/json"
+                },
+    
+                cache: "no-store",
+                signal: controller.signal
+    
+            });
+    
+            let data;
+    
+            try {
+    
+                data = await response.json();
+    
+            } catch (jsonError) {
+    
+                throw new Error(
+                    "Server returned an invalid JSON response."
+                );
+    
+            }
+    
+            if (!response.ok || !data || !data.success) {
+    
+                throw new Error(
+                    data && data.error
+                        ? data.error
+                        : "Search request failed."
+                );
+    
+            }
+    
+            if (thisRequest !== requestVersion) {
+                return;
+            }
+    
+            renderResults(
+                Array.isArray(data.results)
+                    ? data.results
+                    : []
+            );
+    
+            updatePagination(
+                data.hasPreviousPage === true,
+                data.hasNextPage === true
+            );
+    
+            // Only push history for new searches,
+            // not while restoring browser history.
+            if (options.updateHistory !== false) {
+                updateURL();
+            }
+    
+        } catch (error) {
+    
+            if (
+                thisRequest !== requestVersion ||
+                error.name === "AbortError"
+            ) {
+                return;
+            }
+    
+            console.error(
+                "Pipilika Search error:",
+                error
+            );
+    
+            showError(
+                error.message ||
+                "Unable to load search results."
+            );
+    
+        } finally {
+    
+            if (thisRequest === requestVersion) {
+    
+                isSearching = false;
+                activeController = null;
+                searchButton.disabled = false;
+    
+            }
+    
+        }
+    
+    }
+    
+    
+    /* =====================================
+       SEARCH FORM
+    ===================================== */
+    
+    searchForm.addEventListener(
+        "submit",
+        function(event) {
+    
+            event.preventDefault();
+    
+            const query = searchInput.value.trim();
+    
+            if (!query) {
+                searchInput.focus();
+                return;
+            }
+    
+            currentQuery = query;
+            currentStart = 1;
+    
+            if (currentType === "all") {
+    
+                executeSearch(query, 1);
+    
+            } else {
+    
+                // Future categories will use
+                // their own search API.
+    
+                updateURL();
+                showComingSoon(currentType);
+    
+            }
+    
+        }
+    );
+    
+    
+    /* =====================================
+       NAVIGATION CLICK
+    ===================================== */
+    
+    navItems.forEach(function(item) {
+    
+        item.addEventListener(
+            "click",
+            function(event) {
+    
+                event.preventDefault();
+    
+                switchCategory(
+                    this.dataset.type
+                );
+    
+            }
+        );
+    
+    });
+    
+    
+    /* =====================================
+       GOOGLE MAPS
+    ===================================== */
+    
+    mapsLink.addEventListener(
+        "click",
+        function() {
+    
+            const query = searchInput.value.trim();
+    
+            if (query) {
+    
+                this.href =
+                    "https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(query);
+    
+            } else {
+    
+                this.href =
+                    "https://www.google.com/maps";
+    
+            }
+    
+        }
+    );
+    
+    
+    /* =====================================
+       PAGINATION
+    ===================================== */
+    
+    nextButton.addEventListener(
+        "click",
+        function() {
+    
+            if (!isSearching && currentQuery) {
+    
+                executeSearch(
+                    currentQuery,
+                    currentStart + 10
+                );
+    
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+    
+            }
+    
+        }
+    );
+    
+    previousButton.addEventListener(
+        "click",
+        function() {
+    
+            if (!isSearching && currentQuery) {
+    
+                const previousStart =
+                    Math.max(
+                        1,
+                        currentStart - 10
+                    );
+    
+                executeSearch(
+                    currentQuery,
+                    previousStart
+                );
+    
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+    
+            }
+    
+        }
+    );
+    
+    
+    /* =====================================
+       BROWSER HISTORY
+    ===================================== */
+    
+    window.addEventListener(
+        "popstate",
+        function() {
+    
+            loadFromURL();
+    
+        }
+    );
+    
+    /* =====================================
+       RENDER SEARCH RESULTS
+    ===================================== */
+    
+    function renderResults(results) {    
+        resultsDiv.innerHTML = "";
+    
+        if (
+            !Array.isArray(results) ||
+            results.length === 0
+        ) {
+    
+            showNoResults(currentQuery);
+            return;
+    
+        }
+    
+        results.forEach(function(item) {
+    
+            const result =
+                document.createElement("article");
+    
+            result.className = "result-item";
+    
+            /* TITLE */
+    
+            const title =
+                document.createElement("a");
+    
+            title.className = "result-title";
+    
+            const safeResultUrl =
+                isSafeUrl(item.url);
+    
+            if (safeResultUrl) {
+    
+                title.href = item.url;
+                title.target = "_blank";
+                title.rel = "noopener noreferrer";
+    
+            } else {
+    
+                title.removeAttribute("href");
+    
+            }
+    
+            title.textContent =
+                item.title || "Untitled result";
+    
+            /* URL */
+    
+            const url =
+                document.createElement("span");
+    
+            url.className = "result-url";
+    
+            url.textContent =
+                item.displayUrl ||
+                item.url ||
+                "";
+    
+            /* DESCRIPTION */
+    
+            const description =
+                document.createElement("p");
+    
+            description.className =
+                "result-description";
+    
+            description.textContent =
+                item.description ||
+                "No description available.";
+    
+            result.appendChild(title);
+            result.appendChild(url);
+            result.appendChild(description);
+    
+            resultsDiv.appendChild(result);
+    
+        });
+    
+    }
+    
+    
+    /* =====================================
+       UPDATE PAGINATION
+    ===================================== */
+    
+    function updatePagination(
+        hasPrevious,
+        hasNext
+    ) {
+    
+        previousButton.disabled = !hasPrevious;
+        nextButton.disabled = !hasNext;
+    
+        pagination.style.display =
+            (hasPrevious || hasNext)
+                ? "flex"
+                : "none";
+    
+    }
+    
+    
+    /* =====================================
+       NO RESULTS
+    ===================================== */
+    
+    function showNoResults(query) {
+    
+        resultsDiv.innerHTML = `
+            <div class="message">
+                No results found for
+                <strong>
+                    "${escapeHTML(query)}"
+                </strong>.
+                <br><br>  
+                Try another search term.
+                <br>  
+                <a
+                    href="index.html"
+                    class="home-button"> 
+                    Back to Home
+                </a>  
+            </div>
+    
+        `;
+    
+    }
+    
+    
+    /* =====================================
+       ERROR MESSAGE
+    ===================================== */
+    
+    function showError(message) {
+    
+        resultsDiv.innerHTML = `
+    
+            <div class="message">
+    
+                <strong>Search error</strong>
+    
+                <br><br>
+    
+                ${escapeHTML(message)}
+    
+                <br>
+    
+                <a
+                    href="index.html"
+                    class="home-button">
+    
+                    Back to Home
+    
+                </a>
+            </div>
+    
+        `;
+    
+        pagination.style.display = "none";
+    
+    }
+    
+    
+    /* =====================================
+       GENERAL MESSAGE
+    ===================================== */
+    
+    function showMessage(message) {
+    
+        searchInfo.textContent = "";
+    
+        resultsDiv.innerHTML = `
+    
+            <div class="message">
+                ${escapeHTML(message)}
+    
+                <br>
+                <a
+                    href="index.html"
+                    class="home-button">
+                    Back to Home
+    
+                </a> 
+            </div>
+    
+        `;
+    }
+        
+    /* =====================================
+       SAFE URL VALIDATION
+    ===================================== */
+    
+    function isSafeUrl(url) {
+    
+        try {
+    
+            const parsed = new URL(url);
+    
+            return (
+                parsed.protocol === "http:" ||
+                parsed.protocol === "https:"
+            );
+    
+        } catch (error) {
+            return false;
+        }  
+    }
+       
+    /* =====================================
+       HTML ESCAPING
+    ===================================== */
+    
+    function escapeHTML(value) {
+        return String(value)  
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    
+    }
+    
+    
+    /* =====================================
+       INITIAL LOAD
+    ===================================== */
+    
+    function loadFromURL() {
+    
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+    
+        currentQuery =
+            (params.get("q") || "").trim();
+    
+        const start =
+            parseInt(
+                params.get("start"),
+                10
+            );
+    
+        currentStart =
+            Number.isFinite(start) && start >= 1
+                ? start
+                : 1;
+    
+        const type =
+            params.get("type") || "all";  
+        currentType =
+            categories[type]
+                ? type
+                : "all";
+        searchInput.value = currentQuery;
+        renderCurrentCategory({
+            updateHistory: false
+        });
+    }  
+    loadFromURL();    
+   </script>
+  </body>
 </html>
