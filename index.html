@@ -3,38 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pipilika Search, a Bangladeshi search engine made for Bangla speakers, It helps you find information in Bangla, It is still growing and improving.">
-    <meta name="keywords" content="pipilikasearch , pipilika search , pipilika search engine, pipilika">
-<meta name="author" content="Obaiya Islam Rojel, Designer and Developer">
+  <meta name="description" content="Pipilika Search, a Bangladeshi search engine made for Bangla speakers, It helps you find information in Bangla, It is still growing and improving.">
+  <meta name="robots" content="index, follow">
+  <title>Pipilika Search</title>
 
-    <meta name="robots" content="index, follow">
-  <title>Pipilika Search v2</title>
-  <script src="https://cdn.jsdelivr.net/npm/avro-phonetic@1.0.0/dist/avro-phonetic.min.js"></script>
+  <!-- Fuse.js — ai-rules.js এর আগে লোড হতে হবে -->
+  <script type="module">
+  import Fuse from "./fuse.min.js"
+  window.Fuse = Fuse;
+</script>
+
+  <!-- AI Knowledge Base -->
+  <script src="ai-rules.js"></script>
+
   <style>
-    
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-    }
+    /* RESET */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; }
 
     /* BODY */
     body {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start; 
+      justify-content: flex-start;
       align-items: center;
       padding: 20px;
       font-family: Arial, Helvetica, sans-serif;
       color: #ffffff;
-      background-color: #f6c8cc; 
-      background-image: 
+      background-color: #E3DAC9;
+      background-image:
         linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.50)),
         url("images/flowers.jpg");
       background-position: center center;
@@ -48,14 +46,14 @@
       width: 100%;
       max-width: 850px;
       text-align: center;
-      margin-top: 100px; 
+      margin-top: 100px;
     }
 
     /* LOGO & TAGLINE */
     .logo {
       color: #2196F3;
       margin: 0 0 10px;
-	  font-family: times;
+      font-family: times;
       font-size: clamp(40px, 9vw, 68px);
       font-weight: 800;
       letter-spacing: 0;
@@ -82,7 +80,6 @@
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.30);
     }
 
-    /* SEARCH INPUT */
     .search-input {
       flex: 1;
       min-width: 0;
@@ -94,11 +91,8 @@
       font-size: 18px;
     }
 
-    .search-input::placeholder {
-      color: #777777;
-    }
+    .search-input::placeholder { color: #777777; }
 
-    /* SEARCH BUTTON / ICON */
     .search-button {
       flex-shrink: 0;
       height: 45px;
@@ -117,22 +111,15 @@
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .search-button:hover {
-      background: #e91e63;
-      transform: translateY(-1px);
-    }
+    .search-button:hover { background: #e91e63; transform: translateY(-1px); }
+    .search-button:active { transform: scale(0.97); }
 
-    .search-button:active {
-      transform: scale(0.97);
-    }
-
-    /* SVG Search Icon Styling */
     .search-button svg {
       width: 20px;
       height: 20px;
       fill: currentColor;
-      stroke: currentColor; 
-      stroke-width: 1.5px; 
+      stroke: currentColor;
+      stroke-width: 1.5px;
     }
 
     /* FOOTER */
@@ -147,70 +134,31 @@
       border-radius: 8px;
       margin-top: auto;
     }
+    footer p { margin: 4px 0; }
 
-    footer p {
-      margin: 4px 0;
-    }
-
-    /* RESPONSIVE MOBILE */
+    /* RESPONSIVE */
     @media (max-width: 600px) {
       body {
         padding: 15px;
         background-attachment: scroll;
-        background-image: 
-        url("images/Bangladesh.jpg");
+        background-image: url("images/Bangladesh.jpg");
       }
+      .search-container { margin-top: 40px; }
+      .logo { font-size: 38px; }
+      .tagline { margin-bottom: 23px; font-size: 14px; }
+      .search-form { width: 100%; padding: 4px 4px 4px 16px; border-radius: 40px; }
+      .search-input { height: 38px; font-size: 14px; }
+      .search-button { height: 38px; padding: 0 16px; border-radius: 30px; }
+      footer { font-size: 12px; padding: 10px; margin-top: 0 auto; }
+    }
 
-      .search-container {
-        margin-top: 40px; 
-      }
-
-      .logo {
-        font-size: 38px;
-      }
-
-      .tagline {
-        margin-bottom: 23px;
-        font-size: 14px;
-      }
-
-      .search-form {
-        width: 100%;
-        padding: 4px 4px 4px 16px;
-        border-radius: 40px;
-      }
-
-      .search-input {
-        height: 38px;
-        font-size: 14px;
-      }
-
+    @media (max-width: 380px) {
+      .search-button span { display: none; }
       .search-button {
+        padding: 0 14px;
+        border-radius: 50%;
+        width: 38px;
         height: 38px;
-        padding: 0 16px;
-        border-radius: 30px;
-      }
-        footer {
-            font-size: 12px;
-            padding: 10px;
-           margin-top: 0 auto;
-        }
-
-      @media (max-width: 380px) {
-        .search-button span {
-          display: none;
-        }
-        .search-button {
-          padding: 0 14px;
-          border-radius: 50%;
-          width: 38px;
-          height: 38px;
-        }
-      }
-
-      footer {
-        font-size: 12px;
-        padding: 10px;
       }
     }
   </style>
@@ -218,13 +166,9 @@
 <body>
 
   <main class="search-container">
-    <!-- LOGO -->
     <h1 class="logo">Pipilika Search</h1>
-
-    <!-- TAGLINE -->
     <p class="tagline">Search the web quickly and easily</p>
 
-    <!-- SEARCH FORM -->
     <form id="searchForm" class="search-form">
       <input
         id="searchInput"
@@ -238,7 +182,6 @@
         required
       >
       <button type="submit" class="search-button">
-        <!-- Search SVG Icon -->
         <svg viewBox="0 0 24 24">
           <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
         </svg>
@@ -247,31 +190,27 @@
     </form>
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <p>Pipilika Search is a Bangladeshi search engine</p>
     <p><small>[Designed & Developed by Obaiya Islam Rojel]</small></p>
   </footer>
 
   <script>
-    const searchForm = document.getElementById("searchForm");
+    const searchForm  = document.getElementById("searchForm");
     const searchInput = document.getElementById("searchInput");
 
     searchForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
       const query = searchInput.value.trim();
-
       if (!query) {
         searchInput.focus();
         return;
       }
 
-      // Encode query and redirect to results page
       const encodedQuery = encodeURIComponent(query);
       window.location.href = "results.html?q=" + encodedQuery;
     });
-
   </script>
 
 </body>
